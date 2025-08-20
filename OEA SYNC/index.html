@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OEA Sync - Iniciar Sesión</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <div class="login-header">
+      <i class="fas fa-graduation-cap"></i>
+      <h1>OEA SYNC</h1>
+      <p class="subtitle">Sistema de Gestión Estudiantil</p>
+    </div>
+    
+    <form id="loginForm" class="login-form">
+      <div class="form-group">
+        <i class="fas fa-envelope"></i>
+        <input type="email" placeholder="Correo electrónico" required />
+      </div>
+      
+      <div class="form-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" placeholder="Contraseña" required />
+      </div>
+      
+      <div class="form-group">
+        <i class="fas fa-user-tag"></i>
+        <select id="role" required>
+          <option value="">Selecciona tu rol</option>
+          <option value="estudiante">Estudiante</option>
+          <option value="admin">Administrador</option>
+        </select>
+      </div>
+      
+      <button type="submit">
+        <i class="fas fa-sign-in-alt"></i>
+        Ingresar
+      </button>
+      
+      <div class="form-footer">
+        <p><a href="register.html">¿No tienes cuenta? Regístrate</a></p>
+      </div>
+    </form>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>

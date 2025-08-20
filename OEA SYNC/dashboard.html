@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Estudiante - OEA Sync</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-graduation-cap"></i>
+      <h2>OEA SYNC</h2>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
+    
+    <ul class="nav-menu">
+      <li><a href="#eventos"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+      <li><a href="#cita"><i class="fas fa-stethoscope"></i> Cita Enfermería</a></li>
+      <li><a href="#perfil"><i class="fas fa-user"></i> Perfil</a></li>
+    </ul>
+    
+    <div class="user-info">
+    
+    </div>
+  </nav>
+
+  <div class="main-content">
+    
+    <section class="section eventos" id="eventos">
+      <div class="section-header">
+        <h3><i class="fas fa-calendar-alt"></i> Próximos Eventos</h3>
+        <p>Mantente al día con los eventos escolares</p>
+      </div>
+      
+      <div class="eventos-container">
+        
+      </div>
+    </section>
+
+    
+    <section class="section cita" id="cita">
+      <div class="section-header">
+        <h3><i class="fas fa-stethoscope"></i> Agendar Cita con Enfermería</h3>
+        <p>Programa tu cita médica de manera fácil y rápida</p>
+      </div>
+      
+      <form class="appointment-form">
+        <div class="form-row">
+          <div class="form-group">
+            <i class="fas fa-calendar"></i>
+            <input type="date" required />
+          </div>
+          
+          <div class="form-group">
+            <i class="fas fa-clock"></i>
+            <input type="time" required />
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <i class="fas fa-comment"></i>
+          <textarea placeholder="Motivo de la cita" required></textarea>
+        </div>
+        
+        <button type="submit">
+          <i class="fas fa-calendar-check"></i>
+          Agendar Cita
+        </button>
+      </form>
+    </section>
+
+    
+    <section class="section perfil" id="perfil" style="display: none;">
+      <div class="section-header">
+        <h3><i class="fas fa-user"></i> Mi Perfil</h3>
+        <p>Gestiona tu información personal</p>
+      </div>
+      
+      <div class="profile-info">
+        <div class="profile-avatar">
+          <i class="fas fa-user-circle"></i>
+        </div>
+        
+        <div class="profile-details">
+          <h4>Información Personal</h4>
+          <p><strong>Nombre:</strong> <span id="user-name">Cargando...</span></p>
+          <p><strong>Email:</strong> <span id="user-email">Cargando...</span></p>
+          <p><strong>Rol:</strong> <span id="user-role">Cargando...</span></p>
+          <p><strong>Miembro desde:</strong> <span id="user-created">Cargando...</span></p>
+        </div>
+      </div>
+      
+      <div class="profile-actions">
+        <button class="btn-secondary logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</button>
+      </div>
+
+      <div class="grid" style="margin-top: 1.5rem;">
+        <div class="section" style="margin:0;">
+          <div class="section-header" style="margin-bottom: 1rem;">
+            <h3><i class="fas fa-edit"></i> Editar nombre</h3>
+          </div>
+          <form id="editProfileForm">
+            <div class="form-group">
+              <i class="fas fa-user"></i>
+              <input type="text" name="newName" placeholder="Nuevo nombre" required />
+            </div>
+            <button type="submit"><i class="fas fa-save"></i> Guardar cambios</button>
+          </form>
+        </div>
+
+        <div class="section" style="margin:0;">
+          <div class="section-header" style="margin-bottom: 1rem;">
+            <h3><i class="fas fa-key"></i> Cambiar contraseña</h3>
+          </div>
+          <form id="changePasswordForm">
+            <div class="form-group">
+              <i class="fas fa-lock"></i>
+              <input id="currentPassword" type="password" name="currentPassword" placeholder="Contraseña actual" required />
+              <button type="button" class="toggle-password" aria-label="Mostrar/Ocultar contraseña" data-target="currentPassword"><i class="fas fa-eye"></i></button>
+            </div>
+            <div class="form-group">
+              <i class="fas fa-lock"></i>
+              <input id="newPassword" type="password" name="newPassword" placeholder="Nueva contraseña" required />
+              <button type="button" class="toggle-password" aria-label="Mostrar/Ocultar contraseña" data-target="newPassword"><i class="fas fa-eye"></i></button>
+            </div>
+            <div id="passwordStrength" class="password-strength" aria-live="polite">Seguridad: <span class="value">-</span></div>
+            <div class="form-group">
+              <i class="fas fa-lock"></i>
+              <input id="confirmNewPassword" type="password" name="confirmNewPassword" placeholder="Confirmar nueva contraseña" required />
+              <button type="button" class="toggle-password" aria-label="Mostrar/Ocultar contraseña" data-target="confirmNewPassword"><i class="fas fa-eye"></i></button>
+            </div>
+            <button type="submit"><i class="fas fa-check"></i> Actualizar contraseña</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

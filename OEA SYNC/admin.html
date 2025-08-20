@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Administrador - OEA Sync</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <i class="fas fa-shield-alt"></i>
+      <h2>OEA SYNC - Admin</h2>
+    </div>
+    <button class="menu-toggle" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
+    
+    <ul class="nav-menu">
+      <li><a href="#eventos"><i class="fas fa-calendar-alt"></i> Eventos</a></li>
+      <li><a href="#usuarios"><i class="fas fa-users"></i> Usuarios</a></li>
+      <li><a href="#configuraciones"><i class="fas fa-cog"></i> Configuraciones</a></li>
+    </ul>
+    
+    <div class="user-info">
+      <!-- Información del usuario se cargará dinámicamente -->
+    </div>
+  </nav>
+
+  <div class="main-content">
+    <!-- Estadísticas del Dashboard -->
+    <section class="section admin-stats">
+      <!-- Las estadísticas se cargarán dinámicamente -->
+    </section>
+
+    <!-- Sección de Gestión de Eventos -->
+    <section class="section admin-panel" id="eventos">
+      <div class="section-header">
+        <h3><i class="fas fa-calendar-plus"></i> Agregar Nuevo Evento</h3>
+        <p>Gestiona los eventos escolares desde aquí</p>
+      </div>
+      
+      <form class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <i class="fas fa-heading"></i>
+            <input type="text" placeholder="Título del evento" required />
+          </div>
+          
+          <div class="form-group">
+            <i class="fas fa-calendar"></i>
+            <input type="date" required />
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group">
+            <i class="fas fa-clock"></i>
+            <input type="time" required />
+          </div>
+          
+          <div class="form-group">
+            <i class="fas fa-tasks"></i>
+            <select required>
+              <option value="">Selecciona el estado</option>
+              <option value="en proceso">En proceso</option>
+              <option value="finalizado">Finalizado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <i class="fas fa-align-left"></i>
+          <textarea placeholder="Descripción del evento (opcional)"></textarea>
+        </div>
+        
+        <button type="submit">
+          <i class="fas fa-plus"></i>
+          Agregar Evento
+        </button>
+      </form>
+    </section>
+
+    <!-- Sección de Gestión de Usuarios -->
+    <section class="section usuarios" id="usuarios" style="display: none;">
+      <div class="section-header">
+        <h3><i class="fas fa-users"></i> Gestión de Usuarios</h3>
+        <p>Administra los usuarios del sistema</p>
+      </div>
+      
+      <div class="users-table">
+        <div class="table-header">
+          <h4>Lista de Usuarios</h4>
+          <button class="btn-secondary">
+            <i class="fas fa-plus"></i>
+            Agregar Usuario
+          </button>
+        </div>
+        
+        <div class="table-content">
+          <table>
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Email</th>
+                <th>Rol</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Juan Pérez</td>
+                <td>juan@oea.edu</td>
+                <td>Estudiante</td>
+                <td><span class="status active">Activo</span></td>
+                <td>
+                  <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                  <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+              <tr>
+                <td>María García</td>
+                <td>maria@oea.edu</td>
+                <td>Estudiante</td>
+                <td><span class="status active">Activo</span></td>
+                <td>
+                  <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                  <button class="btn-icon"><i class="fas fa-trash"></i></button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Configuraciones -->
+    <section class="section configuraciones" id="configuraciones" style="display: none;">
+      <div class="section-header">
+        <h3><i class="fas fa-cog"></i> Configuraciones del Sistema</h3>
+        <p>Personaliza la configuración de OEA Sync</p>
+      </div>
+      
+      <div class="settings-grid">
+        <div class="setting-card">
+          <h4><i class="fas fa-bell"></i> Notificaciones</h4>
+          <p>Configura las notificaciones del sistema</p>
+          <button class="btn-secondary">Configurar</button>
+        </div>
+        
+        <div class="setting-card">
+          <h4><i class="fas fa-database"></i> Respaldo</h4>
+          <p>Gestiona los respaldos de datos</p>
+          <button class="btn-secondary">Crear Respaldo</button>
+        </div>
+        
+        <div class="setting-card">
+          <h4><i class="fas fa-chart-line"></i> Reportes</h4>
+          <p>Genera reportes del sistema</p>
+          <button class="btn-secondary">Generar</button>
+        </div>
+        
+        <div class="setting-card">
+          <h4><i class="fas fa-shield-alt"></i> Seguridad</h4>
+          <p>Configura la seguridad del sistema</p>
+          <button class="btn-secondary">Configurar</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
